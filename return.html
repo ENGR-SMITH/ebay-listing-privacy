@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign-in complete</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem; color: #111; line-height: 1.5; }
+      code { background: #f2f2f2; padding: .15rem .35rem; border-radius: 4px; word-break: break-all; }
+      #state { font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <h1>Sign-in complete</h1>
+    <p id="state">Reading the response from eBay…</p>
+    <p>Authorization response: <code id="raw"></code></p>
+    <p><a href="./privacy.html">Privacy policy</a></p>
+    <script>
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      var error = params.get('error');
+      document.getElementById('raw').textContent = window.location.search || '(no query string)';
+      document.getElementById('state').textContent = code
+        ? 'Authorization code received. You can close this tab.'
+        : error
+          ? 'eBay declined the request: ' + error
+          : 'No authorization code in the URL.';
+    </script>
+  </body>
+</html>
